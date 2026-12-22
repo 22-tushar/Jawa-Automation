@@ -65,10 +65,9 @@ export class JawaPDP {
       '.p360-sticky__swatch'
     );
 
-    this.stateButton = this.sticky.getByRole('button', {
-      name: 'Select state',
-      exact: true
-    });
+    this.stateSelect = this.sticky.locator(
+      'select.p360-state-selector:visible'
+    );
 
     this.stickyBookButton = this.sticky.locator(
       '.p360-sticky__cta'
@@ -196,24 +195,12 @@ export class JawaPDP {
 
   // Shared action: select Haryana
   async selectHaryana() {
-    // Scrolling to the specifications can close the menu while it opens.
-    await expect(async () => {
-      if (await this.stateButton.getAttribute('aria-expanded') !== 'true') {
-        await this.stateButton.click();
-      }
-      await expect(this.stateButton).toHaveAttribute('aria-expanded', 'true', {
-        timeout: 1000
-      });
-    }).toPass({ timeout: 10000 });
-
-    await this.sticky.getByRole('option', {
-      name: 'Haryana',
-      exact: true
-    }).click();
-
     await expect(
-      this.stateButton.locator('.p360-state-trigger__label')
-    ).toHaveText('Haryana');
+      this.stateSelect.locator('option[value="Haryana"]')
+    ).toHaveCount(1);
+
+    await this.stateSelect.selectOption('Haryana');
+    await expect(this.stateSelect).toHaveValue('Haryana');
   }
 
   // PDP3: Product navigation and on-road popup
